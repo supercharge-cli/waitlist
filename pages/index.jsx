@@ -44,8 +44,11 @@ function Screen(){
  <div className="caption">Illustrated workspace <span>●　Vectra Cloud</span></div></div>
 }
 function Verdict({value}){
- const [name,label,path]=value===1?['yes','Yes','M5 12l5 5L20 7']:value===-1?['no','No','M7 7l10 10M17 7L7 17']:['unknown','Varies or unconfirmed','M6 12h12']
- return <svg className={'verdict '+name} viewBox="0 0 24 24" role="img" aria-label={label}><path d={path}/></svg>
+ const yes=value===1
+ return <svg className={'verdict '+(yes?'yes':'no')} viewBox="0 0 24 24" role="img" aria-label={yes?'Yes':'No or not documented'}>
+  <path pathLength="1" d={yes?'M5 12l5 5L20 7':'M7 7L17 17'}/>
+  {!yes&&<path pathLength="1" d="M17 7L7 17"/>}
+ </svg>
 }
 function Stack(){
  return <svg className="stack" viewBox="0 0 540 440" aria-hidden="true">{[2,1,0].map(i=><g key={i} className={'board b'+i} style={{'--offset':(1-i)*90+'px'}} transform={`translate(270 ${115+100*i})`}>
@@ -71,7 +74,7 @@ export default function Home({hero,join,css,js}){
  {['Vectrabot|Chat and controls','Supercharge|Code and tests','Vectra Cloud|Linux workspace'].map((t,i)=><div key={t} className={"layer b"+i}>{t.split('|')[0]}<span>{t.split('|')[1]}</span></div>)}</div></section>
  <section className="choice wrap" aria-labelledby="choice-title">
  <div><div className="mono">Why Vectrabot</div><h2 id="choice-title">One workspace.<br/><span>Your choice of AI.</span></h2></div>
- <div><p>Bring your own API key (BYOK). Use a lower-cost model for routine edits, then switch to a stronger one for a stubborn bug. Your files stay right where they are.</p>
+ <div><p>Bring your own API key (BYOK). Use a free or lower-cost model for routine edits when your provider offers one, then switch to a stronger one for a stubborn bug. Your files stay right where they are.</p>
  <p>Run multiple agents on one cloud computer. Give one agent the code and another the tests without setting up a second VM.</p>
  <strong>No five-hour or weekly AI caps from Vectrabot.</strong>
  <p className="limits">Your provider’s usage limits still apply.</p></div>
@@ -81,16 +84,17 @@ export default function Home({hero,join,css,js}){
  <table aria-labelledby="compare-heading">
  <thead><tr><th scope="col">Feature</th><th scope="col">Vectrabot</th><th scope="col">Grok Bot</th><th scope="col">OpenAI dots</th></tr></thead>
  <tbody>{[
- ['Bring your own AI key',1,0,0],
- ['Pick the model yourself',1,-1,0],
+ ['Bring your own API key',1,-1,-1],
+ ['Choose a free or cheaper model',1,-1,-1],
+ ['Pick the model yourself',1,-1,-1],
  ['Multiple agents on one VM',1,1,-1],
- ['No weekly AI cap from the platform',1,0,0],
+ ['No weekly platform cap on coding tasks*',1,-1,-1],
  ['Cloud computer',1,1,1]
  ].map(([label,...values],i)=><tr key={label} style={{'--row':i}}><th scope="row">{label}</th>{values.map((value,j)=><td key={j}><Verdict value={value}/></td>)}</tr>)}</tbody>
  </table>
- <div className="keyline"><span><Verdict value={1}/>Yes</span><span><Verdict value={-1}/>No</span><span><Verdict value={0}/>Varies or unconfirmed</span></div>
- <p className="fineprint">Your AI provider’s limits still apply. Grok Bot limits vary by account. For dots, chat and delegated tasks have different limits.</p>
- <div className="sources">Sources <a href="https://docs.grok.com/grok-bot/faq">Grok Bot ↗</a><a href="https://openai.com/index/introducing-dots/">OpenAI dots ↗</a></div>
+ <div className="keyline"><span><Verdict value={1}/>Yes</span><span><Verdict value={-1}/>No or not documented</span></div>
+ <p className="fineprint">* Your API provider’s limits apply. Grok Bot on X uses a weekly pool. Tasks a dot sends to ChatGPT or Codex can have weekly and five-hour limits. A dot’s own work is exempt from that shared allowance.</p>
+ <div className="sources">Sources <a href="https://docs.grok.com/grok-bot/faq">Grok Bot ↗</a><a href="https://openai.com/index/introducing-dots/">OpenAI dots ↗</a><a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">Usage limits ↗</a></div>
  </section>
  <section className="faq wrap"><h2>Questions?</h2><div>{['How can I keep AI costs down?|If you’re updating dozens of files, try a lower-cost model on one file first. Check the result, then use it for the rest. Switch models for the parts that need more reasoning. Savings depend on your provider and usage.','Where does my code run?|Supercharge works in a Linux workspace managed by Vectra Cloud. Your device connects to that computer.','Can I step in while the agent works?|Yes. Open Desktop and choose Take control. Choose Return control when you’re done.','What happens when I join?|We save your email for Vectrabot early-access updates. Joining the waitlist doesn’t create an account.'].map(q=><details key={q}><summary>{q.split('|')[0]}</summary><p>{q.split('|')[1]}</p></details>)}</div></section>
  <section id="access"><canvas aria-hidden="true"/><svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:52},(_,i)=><path key={i} d={`M-10 ${i*7} Q160 ${260+i*5} 410 ${310+i*3} T850 ${290-i*2} T1210 ${i*8-60}`}/>)}</svg>

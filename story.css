@@ -208,10 +208,22 @@ footer strong span{display:inline-block;transform-origin:50% 80%}
 .verdict{width:29px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;padding:3px;border-radius:50%}
 .verdict.yes{color:var(--lime);background:#def07d17}
 .verdict.no{color:#ffa48b;background:#ff876618}
-.verdict.unknown{color:#aaa99e}
 .compare td:nth-child(2) .yes{color:#19200c;background:var(--lime)}
 .keyline,.keyline span{display:flex;align-items:center;gap:7px}
 .keyline{gap:24px;flex-wrap:wrap;margin:20px 0 12px;font-size:14px}
 .keyline svg{width:21px;padding:2px}
 .fineprint{color:var(--mute);font-size:13px}
 @media(max-width:480px){.compare th:first-child{width:32%}.compare thead th:nth-child(2){font-size:11px}.compare .keyline{gap:8px}}
+@media(prefers-reduced-motion:no-preference){
+ .draw-ready tbody tr:not(.inking) .verdict path{opacity:0}
+ .compare tbody td{--column:0ms}
+ .compare tbody td:nth-child(3){--column:130ms}
+ .compare tbody td:nth-child(4){--column:260ms}
+ .inking .verdict path{
+  stroke-dasharray:1 1;
+  animation:ink 210ms ease-out calc(var(--start) + var(--column)) both
+ }
+ .inking .no path{animation-duration:105ms}
+ .inking .no path+path{animation-delay:calc(var(--start) + var(--column) + 105ms)}
+ @keyframes ink{from{opacity:0;stroke-dashoffset:1}10%{opacity:1}to{opacity:1;stroke-dashoffset:0}}
+}

@@ -132,7 +132,7 @@ const reveal=new IntersectionObserver(entries=>{
   reveal.unobserve(entry.target)
  }
 },{threshold:.14})
-document.querySelectorAll('.architecture h2,.choice h2,.choice>div+div,.compare h2,.compare tbody tr,.faq h2,#access h2').forEach(el=>reveal.observe(el))
+document.querySelectorAll('.architecture h2,.choice h2,.choice>div+div,.compare h2,.faq h2,#access h2').forEach(el=>reveal.observe(el))
 
 // A finite stream of points follows the existing contour lines on entry and pointer movement.
 {
@@ -173,4 +173,27 @@ document.querySelectorAll('.architecture h2,.choice h2,.choice>div+div,.compare 
  },{passive:true})
  addEventListener('resize',()=>{size();request()})
  quiet.addEventListener('change',()=>{size();request()})
+}
+
+// Queue only visible rows so a slow scroll doesn't finish the drawing offscreen.
+{
+ const rows=[...document.querySelectorAll('.compare tbody tr')]
+ sel(".compare").classList.add("draw-ready")
+ let next=0
+ const watch=new IntersectionObserver(entries=>{
+  const now=performance.now()
+  for(const entry of entries){
+   const row=entry.target
+   if(!entry.isIntersecting){
+    row.classList.remove('inking')
+    if(!sel(".compare .inking"))next=0
+    continue
+   }
+   next=Math.max(now,next)
+   row.style.setProperty('--start',(next-now)+'ms')
+   row.classList.add('inking')
+   next+=390
+  }
+ },{threshold:.12})
+ rows.forEach(row=>watch.observe(row))
 }
