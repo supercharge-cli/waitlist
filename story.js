@@ -91,7 +91,7 @@ motion.onclick=()=>{
    const t=start===null?2:(now-start-i*62)/1000
    const wave=t>0&&t<.64?Math.sin(t*Math.PI/.64)**2:0
    const distance=pointer===null?10:(l.x-pointer)*12
-   const target=-.23*wave-.19*Math.exp(-distance*distance)-[0,0,0,0,0,0,.012,.064,.155][i]
+   const target=-.23*wave-.19*Math.exp(-distance*distance)-[0,0,0,0,.012,.064,.155][i]
    l.v+=(target-l.y)*210*dt
    l.v*=Math.exp(-17*dt)
    l.y+=l.v*dt

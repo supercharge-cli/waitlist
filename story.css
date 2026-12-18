@@ -81,7 +81,7 @@ summary:after{content:'+';color:var(--amber)}
 #access,footer{background:var(--amber);color:#171613;text-align:center;position:relative;isolation:isolate}
 #access{padding:110px 0;overflow:hidden}
 #access svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:#75301766;fill:none;mask-image:linear-gradient(90deg,black,transparent 40% 60%,black)}
-footer strong{font-size:15.4vw;letter-spacing:-.073em;line-height:1;display:block;font-weight:900}
+footer strong{font-size:20vw;letter-spacing:-.073em;line-height:1;display:block;font-weight:900}
 footer a{display:inline-block;padding:22px;font-weight:700}
 @media(max-width:820px){
 .layout,.architecture,.faq{grid-template-columns:100%;gap:28px}
@@ -226,4 +226,15 @@ footer strong span{display:inline-block;transform-origin:50% 80%}
  .inking .no path{animation-duration:105ms}
  .inking .no path+path{animation-delay:calc(var(--start) + var(--column) + 105ms)}
  @keyframes ink{from{opacity:0;stroke-dashoffset:1}10%{opacity:1}to{opacity:1;stroke-dashoffset:0}}
+}
+.nav .wordmark{display:block;width:126px;height:auto}
+#join .mono{display:flex;align-items:center;gap:9px;padding-right:12px}
+.avatar{width:5cqw;height:5cqw}
+@media(max-width:620px){.nav .wordmark{width:clamp(74px,23vw,98px)}}
+footer strong span:nth-child(4){margin-left:.055em}
+@media(max-width:420px){
+ .hero-center{grid-template-columns:minmax(0,1fr)}
+ .hero h1{font-size:min(44px,10.8vw)}
+ .hero-center .cta,#access .cta{gap:5px;padding-left:8px}
+ .cta .descriptor{padding-left:6px;font-size:clamp(9px,2.85vw,11px)}
 }

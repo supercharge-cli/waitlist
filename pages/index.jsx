@@ -3,7 +3,11 @@ import fs from 'node:fs'
 
 export function getStaticProps(){
  const read=f=>fs.readFileSync(f,'utf8')
- return {props:{hero:read('hero.html'),join:read('join.html'),css:read('original.css')+read('story.css'),js:read('original.js')+read('story.js')}}
+ const asset=file=>'data:image/'+(file.endsWith('.svg')?'svg+xml':'png')+';base64,'+fs.readFileSync('public/brand/'+file).toString('base64')
+ const mark=asset('mark.svg')
+ const hero=read('hero.html').replace('{{wordmark}}','<img class="wordmark" alt="Vektail" src="'+asset('dark.svg')+'">')
+ const join=read('join.html').replace('{{mark}}','<img width="24" height="24" alt="" src="'+mark+'">')
+ return {props:{hero,join,mark,icon:asset('app-icon.svg'),touch:asset('apple-touch-icon.png'),css:read('original.css')+read('story.css'),js:read('original.js')+read('story.js')}}
 }
 const steps=[
  ['Chat','Ask for a change.','Tell Chief what you want. When a task needs your repo, Chief hands it to Supercharge and keeps the conversation open.','M3 4h18v13H9l-6 4z'],
@@ -28,11 +32,11 @@ function Trail({mini=false}){
  <div className="filters">Trails <span>{mini?'Easy':'All'}</span>{!mini&&['All','Easy','Hard'].map((t,i)=><button key={t} aria-pressed={!i}>{t}</button>)}</div>
  {['Pine Loop','Summit Pass','Lake Bend'].map((name,i)=>mini&&i===1?null:<div className="row" key={i} data-level={i===1?'Hard':'Easy'}><i>↗</i>{name}<small>{['2.4','9.8','3.1'][i]} km</small><em>{i===1?'Hard':'Easy'}</em></div>)}</div>
 }
-function Screen(){
+function Screen({mark}){
  return <div className="machine">
  <div className="tabs" role="group" aria-label="Workspace views">{steps.map(([name,,,path],i)=><button key={name} aria-pressed={i===0}><svg viewBox="0 0 24 24"><path d={path}/></svg>{name}</button>)}</div>
  <div className="window">
- <div className="scene chat"><div className="bar"> <b>V</b> Chief <small>ridge-web</small></div>
+ <div className="scene chat"><div className="bar"> <img className="avatar" src={mark} alt="Vektail"/> Chief <small>ridge-web</small></div>
  <div className="talk"><p>Add a difficulty filter to the trail guide. Open a preview when it’s ready.</p>
  <b>Chief</b><p>I’ll ask Supercharge to add Easy and Hard filters and check the results.</p>
  <div className="job">⌘　Supercharge <small>● Running</small></div></div><div className="compose">＋　 Message Chief <b>↑</b></div></div>
@@ -41,7 +45,7 @@ function Screen(){
  <div className="scene preview" hidden><div className="bar">↻　 localhost:3000 <small>↗</small></div><Trail/></div>
  <div className="scene desktop" hidden><div className="bar"><span>●　Live view</span><button>Take control</button></div><div className="desk"><div className="browser"><div>● ● ●　　 localhost:3000</div><Trail mini/></div><div className="dock">▰　🌐　›_　▥</div><svg viewBox="0 0 26 32"><path stroke="white" strokeWidth="2" d="M2 2l21 16-10 1-6 10z"/></svg></div></div>
  </div>
- <div className="caption">Illustrated workspace <span>●　Vectra Cloud</span></div></div>
+ <div className="caption">Illustrated workspace <span>●　Vektail Cloud</span></div></div>
 }
 function Verdict({value}){
  const yes=value===1
@@ -61,28 +65,28 @@ function Stack(){
  {i<2&&<path className="packet" pathLength="1" d="M0 119v89" stroke="currentColor" strokeWidth="3"/>}
  </g></g>)}</svg>
 }
-export default function Home({hero,join,css,js}){
- return <><Head><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Vectrabot — Give AI a computer</title><meta name="theme-color" content="#0e0e0d"/><meta name="description" content="Vectrabot pairs an AI conversation with a cloud computer. Request early access."/><style dangerouslySetInnerHTML={{__html:css}}/></Head>
+export default function Home({hero,join,css,js,mark,icon,touch}){
+ return <><Head><link rel="icon" type="image/svg+xml" href={icon}/><link rel="apple-touch-icon" href={touch}/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Vektail — Give AI a computer</title><meta name="theme-color" content="#0e0e0d"/><meta name="description" content="Vektail pairs an AI conversation with a cloud computer. Request early access."/><style dangerouslySetInnerHTML={{__html:css}}/></Head>
  <main id="main"><div dangerouslySetInnerHTML={{__html:hero}}/>
  <section id="workflow"><div className="pin"><div className="layout">
- <div className="copy" aria-live="polite"><div className="mono">Vectrabot　/　Workspace tour</div>
+ <div className="copy" aria-live="polite"><div className="mono">Vektail　/　Workspace tour</div>
  {steps.map(([name,title,body],i)=><div key={name} className="chapter" hidden={i!==0}><h2>{title}</h2><p>{body}</p></div>)}
  <div className="progress"><button aria-label="Previous view">←</button><span>01 / 04</span><button aria-label="Next view">→</button></div></div>
- <Screen/></div></div></section>
+ <Screen mark={mark}/></div></div></section>
  <section className="architecture wrap"><div className="assembly"><Stack/><button type="button" className="motion" aria-label="Pause layer animation">Ⅱ</button></div><div><div className="mono">Inside the workspace</div><h2>One computer.<br/>In the cloud.</h2>
  <p>Start on your phone and pick up on a bigger screen. Your files, shell and running app stay together.</p>
- {['Vectrabot|Chat and controls','Supercharge|Code and tests','Vectra Cloud|Linux workspace'].map((t,i)=><div key={t} className={"layer b"+i}>{t.split('|')[0]}<span>{t.split('|')[1]}</span></div>)}</div></section>
+ {['Vektail|Chat and controls','Supercharge|Code and tests','Vektail Cloud|Linux workspace'].map((t,i)=><div key={t} className={"layer b"+i}>{t.split('|')[0]}<span>{t.split('|')[1]}</span></div>)}</div></section>
  <section className="choice wrap" aria-labelledby="choice-title">
- <div><div className="mono">Why Vectrabot</div><h2 id="choice-title">One workspace.<br/><span>Your choice of AI.</span></h2></div>
+ <div><div className="mono">Why Vektail</div><h2 id="choice-title">One workspace.<br/><span>Your choice of AI.</span></h2></div>
  <div><p>Bring your own API key (BYOK). Use a free or lower-cost model for routine edits when your provider offers one, then switch to a stronger one for a stubborn bug. Your files stay right where they are.</p>
  <p>Run multiple agents on one cloud computer. Give one agent the code and another the tests without setting up a second VM.</p>
- <strong>No five-hour or weekly AI caps from Vectrabot.</strong>
+ <strong>No five-hour or weekly AI caps from Vektail.</strong>
  <p className="limits">Your provider’s usage limits still apply.</p></div>
  </section>
  <section className="compare wrap" aria-labelledby="compare-heading">
  <h2 id="compare-heading">How we compare.</h2>
  <table aria-labelledby="compare-heading">
- <thead><tr><th scope="col">Feature</th><th scope="col">Vectrabot</th><th scope="col">Grok Bot</th><th scope="col">OpenAI dots</th></tr></thead>
+ <thead><tr><th scope="col">Feature</th><th scope="col">Vektail</th><th scope="col">Grok Bot</th><th scope="col">OpenAI dots</th></tr></thead>
  <tbody>{[
  ['Bring your own API key',1,-1,-1],
  ['Choose a free or cheaper model',1,-1,-1],
@@ -96,9 +100,9 @@ export default function Home({hero,join,css,js}){
  <p className="fineprint">* Your API provider’s limits apply. Grok Bot on X uses a weekly pool. Tasks a dot sends to ChatGPT or Codex can have weekly and five-hour limits. A dot’s own work is exempt from that shared allowance.</p>
  <div className="sources">Sources <a href="https://docs.grok.com/grok-bot/faq">Grok Bot ↗</a><a href="https://openai.com/index/introducing-dots/">OpenAI dots ↗</a><a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">Usage limits ↗</a></div>
  </section>
- <section className="faq wrap"><h2>Questions?</h2><div>{['How can I keep AI costs down?|If you’re updating dozens of files, try a lower-cost model on one file first. Check the result, then use it for the rest. Switch models for the parts that need more reasoning. Savings depend on your provider and usage.','Where does my code run?|Supercharge works in a Linux workspace managed by Vectra Cloud. Your device connects to that computer.','Can I step in while the agent works?|Yes. Open Desktop and choose Take control. Choose Return control when you’re done.','What happens when I join?|We save your email for Vectrabot early-access updates. Joining the waitlist doesn’t create an account.'].map(q=><details key={q}><summary>{q.split('|')[0]}</summary><p>{q.split('|')[1]}</p></details>)}</div></section>
+ <section className="faq wrap"><h2>Questions?</h2><div>{['How can I keep AI costs down?|If you’re updating dozens of files, try a lower-cost model on one file first. Check the result, then use it for the rest. Switch models for the parts that need more reasoning. Savings depend on your provider and usage.','Where does my code run?|Supercharge works in a Linux workspace managed by Vektail Cloud. Your device connects to that computer.','Can I step in while the agent works?|Yes. Open Desktop and choose Take control. Choose Return control when you’re done.','What happens when I join?|We save your email for Vektail early-access updates. Joining the waitlist doesn’t create an account.'].map(q=><details key={q}><summary>{q.split('|')[0]}</summary><p>{q.split('|')[1]}</p></details>)}</div></section>
  <section id="access"><canvas aria-hidden="true"/><svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:52},(_,i)=><path key={i} d={`M-10 ${i*7} Q160 ${260+i*5} 410 ${310+i*3} T850 ${290-i*2} T1210 ${i*8-60}`}/>)}</svg>
- <div className="mono">Vectrabot / Early access</div><h2>Bring a task.</h2><button className="cta" data-join=""><i/><span className="mono">Join waitlist</span><span className="descriptor">Request early access</span><span className="button-mark" aria-hidden="true">+</span></button></section></main>
- <footer><strong aria-label="VECTRABOT">{"VECTRABOT".split("").map((letter,i)=><span aria-hidden="true" key={i}>{letter}</span>)}</strong><a href="https://superchargeai.in/">Supercharge AI ↗</a></footer>
+ <div className="mono">Vektail / Early access</div><h2>Bring a task.</h2><button className="cta" data-join=""><i/><span className="mono">Join waitlist</span><span className="descriptor">Request early access</span><span className="button-mark" aria-hidden="true">+</span></button></section></main>
+ <footer><strong aria-label="VEKTAIL">{"VEKTAIL".split("").map((letter,i)=><span aria-hidden="true" key={i}>{letter}</span>)}</strong><a href="https://superchargeai.in/">Supercharge AI ↗</a></footer>
  <div dangerouslySetInnerHTML={{__html:join}}/><script id="interaction" dangerouslySetInnerHTML={{__html:js}}/></>
 }

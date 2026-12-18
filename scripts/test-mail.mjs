@@ -36,7 +36,8 @@ try{
  assert.equal(await post('fake@example.com','spam'),200)
  assert.equal(messages.length,1)
  assert.equal(messages[0][0],'test@example.com')
- assert.match(messages[0][1],/Vectrabot waitlist/)
+ assert.match(messages[0][1],/Vektail waitlist/)
+ assert.match(messages[0][1],/Content-ID: <vektail-logo>/i)
  assert.equal(await list.countDocuments(),1)
  assert.equal(await list.countDocuments({status:'sent'}),1)
  fail=true

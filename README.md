@@ -1,4 +1,4 @@
-# Vectrabot waitlist
+# Vektail waitlist
 
 Run as a Next.js server with Node 24. Use npm ci, npm run build, then npm start. For development use npm run dev. The standalone out/page.html is a UI preview only. Its form needs the server's same-origin POST /api/waitlist.
 
