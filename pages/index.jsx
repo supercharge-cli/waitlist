@@ -66,26 +66,26 @@ export default function Home({hero,join,css,js}){
  <p>Start on your phone and pick up on a bigger screen. Your files, shell and running app stay together.</p>
  {['Vectrabot|Chat and controls','Supercharge|Code and tests','Vectra Cloud|Linux workspace'].map((t,i)=><div key={t} className={"layer b"+i}>{t.split('|')[0]}<span>{t.split('|')[1]}</span></div>)}</div></section>
  <section className="choice wrap" aria-labelledby="choice-title">
- <div><div className="mono">Why Vectrabot</div><h2 id="choice-title">Pay for the VM.<br/><span>Pick your AI.</span></h2></div>
- <div><p>Your Vectrabot subscription covers the cloud computer. Bring your own API key (BYOK) and pay your AI provider directly for what you use.</p>
- <p>Switch between supported models in the same workspace. Use a lower-cost model for routine edits and save a more powerful one for tricky bugs.</p>
+ <div><div className="mono">Why Vectrabot</div><h2 id="choice-title">One workspace.<br/><span>Your choice of AI.</span></h2></div>
+ <div><p>Bring your own API key (BYOK). Use a lower-cost model for routine edits, then switch to a stronger one for a stubborn bug. Your files stay right where they are.</p>
+ <p>Run multiple agents on one cloud computer. Give one agent the code and another the tests without setting up a second VM.</p>
  <strong>No five-hour or weekly AI caps from Vectrabot.</strong>
- <p className="limits">Your provider’s rates and usage limits still apply.</p></div>
+ <p className="limits">Your provider’s usage limits still apply.</p></div>
  </section>
  <section className="compare wrap" aria-labelledby="compare-heading">
  <h2 id="compare-heading">How we compare.</h2>
  <table aria-labelledby="compare-heading">
  <thead><tr><th scope="col">Feature</th><th scope="col">Vectrabot</th><th scope="col">Grok Bot</th><th scope="col">OpenAI dots</th></tr></thead>
  <tbody>{[
- ['Workspace','Your own Linux VM with terminal, preview and desktop','A cloud computer shared by your bots','A separate cloud computer for each dot'],
- ['What you pay for','VM subscription plus usage billed by your API provider','Included in eligible X or Grok plans','Included in eligible ChatGPT plans'],
- ['Model choice','Bring your API key and switch supported models','Grok Bot picks a model for each task','OpenAI provides the model through ChatGPT'],
- ['Usage limits','No Vectrabot five-hour or weekly AI caps. Provider limits apply.','Shared weekly pool on eligible X plans. Legacy plans vary.','Dot chats don’t use ChatGPT limits. Codex and Work tasks use their own allowances.']
+ ['Model choice','Use your own API key. Switch supported models as you work.','Grok Bot selects a model for each task.','OpenAI supplies the model through ChatGPT.'],
+ ['Cost control','Choose a lower-cost model for repetitive tasks.','Model routing is automatic. Usage is reported as Grok Bot activity.','Chat with your dot without using your ChatGPT allowance.'],
+ ['Workspace','Run multiple agents on one Linux VM with a terminal, preview and desktop.','Your bots share a cloud computer.','Each dot has its own cloud computer.'],
+ ['Usage limits','No five-hour or weekly AI caps from Vectrabot. Provider limits apply.','A shared weekly pool applies on X. Legacy limits vary.','Codex and ChatGPT Work tasks count toward their respective limits.']
  ].map(([label,...values],i)=><tr key={label} style={{'--row':i}}><th scope="row">{label}</th>{values.map(value=><td key={value}>{value}</td>)}</tr>)}</tbody>
  </table>
- <div className="sources">Plan details <a href="https://docs.grok.com/grok-bot/faq">Grok Bot ↗</a><a href="https://openai.com/index/introducing-dots/">OpenAI dots ↗</a></div>
+ <div className="sources">Sources <a href="https://docs.grok.com/grok-bot/faq">Grok Bot ↗</a><a href="https://openai.com/index/introducing-dots/">OpenAI dots ↗</a></div>
  </section>
- <section className="faq wrap"><h2>Questions?</h2><div>{['Can I save money by bringing my own key?|You can cut AI costs by using a cheaper model for frequent tasks. To compare plans, add your monthly VM price to your provider’s API charges. Whether you save overall depends on your models and usage.','Where does my code run?|Supercharge works in a Linux workspace managed by Vectra Cloud. Your device connects to that computer.','Can I step in while the agent works?|Yes. Open Desktop and choose Take control. Choose Return control when you’re done.','What happens when I join?|We save your email for Vectrabot early-access updates. Joining the waitlist doesn’t create an account.'].map(q=><details key={q}><summary>{q.split('|')[0]}</summary><p>{q.split('|')[1]}</p></details>)}</div></section>
+ <section className="faq wrap"><h2>Questions?</h2><div>{['How can I keep AI costs down?|If you’re updating dozens of files, try a lower-cost model on one file first. Check the result, then use it for the rest. Switch models for the parts that need more reasoning. Savings depend on your provider and usage.','Where does my code run?|Supercharge works in a Linux workspace managed by Vectra Cloud. Your device connects to that computer.','Can I step in while the agent works?|Yes. Open Desktop and choose Take control. Choose Return control when you’re done.','What happens when I join?|We save your email for Vectrabot early-access updates. Joining the waitlist doesn’t create an account.'].map(q=><details key={q}><summary>{q.split('|')[0]}</summary><p>{q.split('|')[1]}</p></details>)}</div></section>
  <section id="access"><canvas aria-hidden="true"/><svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:52},(_,i)=><path key={i} d={`M-10 ${i*7} Q160 ${260+i*5} 410 ${310+i*3} T850 ${290-i*2} T1210 ${i*8-60}`}/>)}</svg>
  <div className="mono">Vectrabot / Early access</div><h2>Bring a task.</h2><button className="cta" data-join=""><i/><span className="mono">Join waitlist</span><span className="descriptor">Request early access</span><span className="button-mark" aria-hidden="true">+</span></button></section></main>
  <footer><strong aria-label="VECTRABOT">{"VECTRABOT".split("").map((letter,i)=><span aria-hidden="true" key={i}>{letter}</span>)}</strong><a href="https://superchargeai.in/">Supercharge AI ↗</a></footer>
