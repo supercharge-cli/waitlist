@@ -1,3 +1,4 @@
+import {filmUrl} from '../lib/confirmation.mjs'
 import Head from 'next/head'
 import fs from 'node:fs'
 
@@ -13,6 +14,23 @@ const bots=[
  ['sales-outbound','Sales','Find five design studios that work with startups.','I compared their portfolios and put five matches in a spreadsheet with contact details.'],
  ['inbox-manager','Inbox','Which messages need a reply today?','The venue needs a final headcount by noon. I drafted a reply for you to review.'],
  ['account-manager','Accounts','Get me ready for the renewal call.','I checked the account history and found two open requests. Here’s an agenda with both at the top.']
+]
+const features=[
+ ['Templates','Skip the setup.','Start with an inbox assistant, a morning briefing or a code reviewer. Give it instructions in your own words.','templates','Bot templates with sample briefings, inbox triage and pull request reviews'],
+ ['Custom bots','Build your crew.','Give each bot a job. For a launch, put a strategist, a copywriter and a creative director on the same brief.','blue','New bot with Creative Director entered and the blue avatar selected'],
+ ['Collaboration','Brief Chief once.','Ask Chief to divide the work. Follow the handoffs in chat as your bots compare notes.','handoff','Messages exchanged between the Creative Director, Ad Strategist and Copywriter'],
+ ['Skills','Teach a specialty.','Add a skill to help a bot find a domain, research recent conversations or build a practice plan.','skills','Skill library with Teaching and Find a Domain'],
+ ['Models','Choose your model.','Connect a supported subscription or use your own provider key. Pick the model that fits the task.','providers','Model provider picker with ChatGPT, Anthropic, OpenAI and OpenRouter'],
+ ['Integrations','Bring your apps.','Connect Gmail, Drive or Slack so your bots can find the brief, draft a reply and share the result.','apps','Integrations picker with Google apps, Slack, GitHub and more'],
+ ['Inbox','Find urgent replies.','Have your inbox bot flag messages that need you and draft responses for review.','inbox','Inbox triage showing messages that need a reply'],
+ ['Code review','Catch bugs early.','Ask your reviewer to check a pull request for risky changes and suggest missing tests.','review','Sample review of a webhook retry change'],
+ ['Routines','Wake up to a briefing.','Schedule a 7 AM inbox sweep. Get a summary of urgent messages and review draft replies over coffee.','schedule','Weekday routine with a 7 AM inbox sweep'],
+ ['Dashboards','See what changed.','Ask for a growth dashboard with signups, revenue and churn. Share the page with your team.','dashboard','Sample weekly growth dashboard with charts'],
+ ['Web search','Check the latest.','Ask for recent launch reviews. Your bot can search for sources and open the original pages to check details.','search','Web search example from the launch film'],
+ ['Cloud computer','Watch it work.','Your bots can browse the web, edit files and run commands. Open live view to watch or take control.','computer','Browser, terminal and live view illustrated in the launch film'],
+ ['Voice','Talk it through.','Start a voice chat with Chief. Talk through a rough idea and ask for a plan while your hands are busy.','voice','Voice waveform from the launch film'],
+ ['Approvals','Keep the final say.','Choose when your bots need permission before acting on your behalf.','control','Approvals and rules for actions that require permission'],
+ ['Mobile','Take your crew along.','Pick up a conversation on your phone, check a briefing or give your bots their next task between meetings.','phone','Mobile bot list and a weekly briefing in chat']
 ]
 const faq=[
  ['How does web search work?','Ask for a quick lookup or a comparison. A bot can search the web for results and open pages in its browser to check the details.'],
@@ -63,42 +81,28 @@ export default function Home({css,js}){
  </div>
  </div>
  <video id="launch" aria-label="Ryzo Bot launch film" controls playsInline preload="none" poster="/screens/film.jpg">
- <source src="https://anisurge-reels.s3.us-east-005.backblazeb2.com/Ryzo-Fast.mp4" type="video/mp4"/>
+ <source src={filmUrl} type="video/mp4"/>
  <source src="/ryzo.mp4" type="video/mp4"/>
  </video>
  </section>
  <section id="tour" aria-label="How Ryzo works">
  <div className="stage">
  <div className="track" aria-hidden="true"><div/></div>
- {[
- ['Templates','Skip the setup.','Start with an inbox assistant, a morning briefing or a code reviewer. Give it instructions in your own words.','templates','Bot templates with sample briefings, inbox triage and pull request reviews'],
- ['Custom bots','Build your crew.','Give each bot a job. For a launch, put a strategist, a copywriter and a creative director on the same brief.','blue','New bot with Creative Director entered and the blue avatar selected'],
- ['Integrations','Bring your apps.','Connect Gmail, Drive or Slack so your bots can find the brief, draft a reply and share the result.','apps','Integrations picker with Google apps, Slack, GitHub and more'],
- ['Collaboration','Brief Chief once.','Ask Chief to divide the work. Follow the handoffs in chat as your bots compare notes.','handoff','Messages exchanged between the Creative Director, Ad Strategist and Copywriter'],
- ['Approvals','Keep the final say.','Choose when your bots need permission before acting on your behalf.','control','Approvals and rules for actions that require permission']
- ].map(([label,title,copy,id,alt],n)=>
+ <div className="tour-controls">
+ <button aria-label="Previous feature">←</button>
+ <select aria-label="Jump to feature">{features.map(([label],i)=><option key={label} value={i}>{i+1} / {features.length} · {label}</option>)}</select>
+ <button aria-label="Next feature">→</button>
+ <a href="#faq">Skip tour ↓</a>
+ </div>
+ {features.map(([label,title,copy,id,alt],n)=>
  <div className="slide" key={label}>
- <div><small>0{n+1}　/　{label}</small><h2>{title}</h2><p>{copy}</p></div>
- <button className={'capture '+id} aria-label={'Enlarge '+label+' screenshot'}>
+ <div><small>{String(n+1).padStart(2,'0')}　/　{label}</small><h2>{title}</h2><p>{copy}</p></div>
+ <button className={'capture '+id} aria-label={'Enlarge '+label+' preview'}>
  <img src={'/screens/'+id+'.jpg'} alt={alt}/>
  <span aria-hidden="true">↗</span>
  </button>
  </div>)}
  </div></section>
- <section id="day">
- <h2>A day with <em>Ryzo.</em></h2>
- <div className="daily">
- {[
- ['schedule','Wake up to a briefing.','Schedule an inbox sweep for 7 AM. Get a summary of urgent messages and review draft replies over coffee.','Weekday routine with a 7 AM inbox sweep'],
- ['dashboard','See what changed.','Ask for a growth dashboard with signups, revenue and churn. Share the page with your team.','Sample weekly growth dashboard with charts'],
- ['phone','Take the conversation along.','Check in on mobile between meetings. Use voice chat to ask a follow-up or give Chief the next task.','Mobile bot list and a weekly briefing in chat']
- ].map(([id,title,copy,alt])=>
- <article key={id} className={id}>
- <div><h3>{title}</h3><p>{copy}</p></div>
- <button className="capture" aria-label={'Enlarge '+alt}><img loading="lazy" src={'/screens/'+id+'.jpg'} alt={alt}/><span aria-hidden="true">↗</span></button>
- </article>)}
- </div>
- </section>
  <dialog className="large" aria-label="Product screenshot"><button aria-label="Close screenshot">×</button><img alt=""/></dialog>
  <section id="faq"><h2>Good to know.</h2>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  </main>

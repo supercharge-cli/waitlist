@@ -38,6 +38,7 @@ try{
  assert.equal(messages[0][0],'test@example.com')
  assert.match(messages[0][1],/Ryzo Bot waitlist/)
  assert.match(messages[0][1],/Content-ID: <ryzo-logo>/i)
+ assert.match(messages[0][1],/Content-ID: <ryzo-crew>/i)
  assert.equal(await list.countDocuments(),1)
  assert.equal(await list.countDocuments({status:'sent'}),1)
  fail=true
@@ -49,6 +50,14 @@ try{
  assert.equal((await once(retry,'exit'))[0],0)
  assert.equal(messages.length,2)
  assert.equal(await list.countDocuments({status:'sent'}),2)
+ const simultaneous=await Promise.all([' Crew@Example.com ','crew@example.com','CREW@example.COM','crew@example.com'].map(email=>post(email)))
+ assert.deepEqual(simultaneous,[200,200,200,200])
+ assert.equal(await list.countDocuments({email:'crew@example.com'}),1)
+ assert.equal(messages.filter(([to])=>to==='crew@example.com').length,1)
+ assert.equal((await list.findOne({email:'crew@example.com'})).attempts,1)
+ assert.equal(await post('crew@example.com'),200)
+ assert.equal(messages.length,3)
+ console.log('Concurrent signups and repeat confirmation suppression passed')
  console.log('Browser signup, duplicate, invalid, honeypot, SMTP failure and retry passed')
 }finally{
  server.kill();smtp.close();await browser?.close()

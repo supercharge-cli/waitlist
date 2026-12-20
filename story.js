@@ -11,15 +11,18 @@
  const form=document.querySelector('form')
  const status=document.querySelector('.status')
  const submit=form.querySelector('button')
+ const email=form.elements.email
+ email.oninput=()=>{if(!submit.disabled)status.textContent=''}
  form.onsubmit=async event=>{
    event.preventDefault()
    if(submit.disabled)return
+   const submitted=email.value
    submit.disabled=true
    status.textContent='Joining…'
    try{
      const response=await fetch(form.action,{method:'POST',body:new URLSearchParams(new FormData(form))})
      if(response.ok && (await response.json()).ok){
-       form.reset()
+       if(email.value===submitted)form.reset()
        status.textContent='Thanks! You’re on the list.'
      }else if(response.status>=500)throw Error('Unavailable')
      else status.textContent=response.status===429?'Too many attempts. Try again later.':'Check your email address and try again.'
@@ -48,9 +51,20 @@
  video.addEventListener('seeked',highlight)
  const tour=document.querySelector('#tour')
  const slides=[...tour.querySelectorAll('.slide')]
+ const picker=tour.querySelector('select')
+ const [previous,next]=tour.querySelectorAll('.tour-controls button')
+ const distance=slides.length-.2
+ tour.style.setProperty('--steps',slides.length)
+ function jump(index){
+   const span=tour.offsetHeight-tour.firstElementChild.offsetHeight
+   window.scrollTo(0,scrollY+tour.getBoundingClientRect().top+span*(index+.4)/distance)
+ }
+ picker.onchange=()=>jump(picker.selectedIndex)
+ previous.onclick=()=>jump(picker.selectedIndex-1)
+ next.onclick=()=>jump(picker.selectedIndex+1)
  const crew=[...document.querySelectorAll('.lineup button')]
  crew.forEach((el,i)=>el.style.setProperty('--i',i))
- const motion=matchMedia('(prefers-reduced-motion:no-preference) and (min-height:660px)')
+ const motion=matchMedia('(prefers-reduced-motion:no-preference)')
  const limit=x=>Math.min(1,Math.max(0,x))
  let queued=false
  function paint(){
@@ -68,14 +82,18 @@
    const p=limit(-rect.top/(rect.height-tour.firstElementChild.offsetHeight))
    tour.style.setProperty('--progress',p)
    tour.style.setProperty('--spot',(75-45*p)+'%')
+   const position=Math.min(slides.length-1,Math.max(0,p*distance-.4))
+   const current=Math.round(position)
+   if(picker.selectedIndex!==current)picker.selectedIndex=current
+   previous.disabled=current===0
+   next.disabled=current===slides.length-1
    slides.forEach((el,i)=>{
-     const position=Math.min(slides.length-1,Math.max(0,p*(slides.length-.2)-.4))
      const shift=i-Math.floor(position)-limit((position%1-.2)/.6)
      el.style.visibility=Math.abs(shift)>=1?'hidden':'visible'
      el.style.opacity=limit(1.25-Math.abs(shift)*1.1)
      el.style.transform='translateY('+shift*Math.min(innerHeight,innerWidth<=760?680:575)+'px)'
      el.lastChild.style.transform='perspective(900px) rotateY('+(-shift*40)+'deg) rotate('+shift*13+'deg) scale('+(1-.23*Math.abs(shift))+')'
-     el.inert=Math.abs(shift)>.5
+     el.inert=i!==current
    })
  }
  function update(){if(!queued){queued=true;requestAnimationFrame(paint)}}
