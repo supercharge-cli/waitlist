@@ -79,7 +79,6 @@ footer span{order:3;width:100%;margin:10px 0}
 .watch:hover{color:var(--accent)}
 dialog{padding:0;border:none;background:black;width:min(1080px,95vw);overflow:visible;border-radius:20px}
 dialog::backdrop{background:#130d0ae8}
-dialog video{width:100%;max-height:80vh;display:block;border-radius:inherit}
 dialog button{position:absolute;top:-42px;right:0;color:white;font-size:30px}
 #tour{margin-top:6vw;background:#141214;color:white}
 .stage{overflow:hidden;position:relative;isolation:isolate}
@@ -97,7 +96,7 @@ nav a:not(.cta){display:none}
 @keyframes float{50%{translate:0 -9px;rotate:2deg}}
 @keyframes write{from{stroke-dashoffset:100}}
 @keyframes glow{50%{box-shadow:0 0 0 10px #ffe8d600}}
-header,.hero> :not(dialog),.lineup button,article:not([hidden]){animation:rise .75s cubic-bezier(.2,.8,.25,1) backwards}
+ header,.hero> *, .lineup button,#example article:not([hidden]){animation:rise .75s cubic-bezier(.2,.8,.25,1) backwards}
 .hero h1{animation-delay:.09s}
 .hero p{animation-delay:.18s}
 .hero form{animation-delay:.27s}
@@ -144,3 +143,44 @@ body:has(dialog[open]){overflow:hidden}
 .slide h2{font-size:clamp(35px,9vw,44px)}
 }
 .capture.blue span{right:-29px;bottom:-23px}
+#film,#day{width:min(1160px,91%);margin:clamp(70px,8vw,124px) auto}
+#film{display:grid;grid-template-columns:30% 65%;align-items:center;gap:5%}
+#launch{width:100%;aspect-ratio:16/9;display:block;background:#15100d;border-radius:24px;box-shadow:0 22px 58px #74391524}
+#film h2{font-size:clamp(40px,4.5vw,64px);margin:0 0 26px}
+#film em{display:block}
+.chapters button{display:flex;align-items:center;gap:16px;min-height:40px;text-align:left;width:100%;font-size:15px;font-weight:550;padding:4px 6px;border-radius:8px}
+.chapters time{font:13px monospace;color:var(--muted)}
+.chapters button:hover{background:#f6efe6}
+.chapters [aria-current=true],.chapters [aria-current=true] time{color:#b44208;font-weight:750}
+#day h2{text-align:center;font-size:clamp(42px,6.2vw,84px);margin-bottom:52px}
+.daily{display:grid;grid-template-columns:1.16fr 1fr;gap:20px}
+.daily article{border-radius:30px;padding:clamp(24px,3.2vw,46px);background:#f6e9dd;display:flex;gap:26px;align-items:center}
+.daily h3{font-size:clamp(27px,2.6vw,38px);letter-spacing:-.055em;line-height:1.06;margin:0 0 14px}
+.daily .capture{box-shadow:0 12px 20px #2412171f;border-radius:14px}
+.daily .capture span{width:34px;line-height:34px;font-size:18px}
+.schedule .capture{width:38%;flex-shrink:0}
+.daily .phone{grid-column:2;grid-row:1/3;flex-direction:column;justify-content:center;background:#eae7fc}
+.daily .dashboard{flex-direction:column;background:#e2f1e8}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.daily article,#launch{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+}}
+@media(max-width:950px){
+#film,.daily{display:flex;flex-direction:column;gap:22px}
+.film-copy{display:contents}
+#film h2{margin:0;text-align:center}
+#film em{display:inline}
+.chapters{order:3;display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}
+.chapters button{font-size:14px;gap:9px}
+.daily .capture{max-width:465px}
+.schedule .capture{max-width:195px}
+.daily article{width:100%}
+}
+@media(max-width:520px){
+#launch{border-radius:14px}
+.chapters button{font-size:13px;line-height:1.2;padding:7px 2px}
+.chapters time{font-size:11px}
+.daily .schedule{flex-direction:column}
+.schedule .capture{width:65%}
+#day h2{margin-bottom:26px}
+}

@@ -15,6 +15,7 @@ const bots=[
  ['account-manager','Accounts','Get me ready for the renewal call.','I checked the account history and found two open requests. Here’s an agenda with both at the top.']
 ]
 const faq=[
+ ['How does web search work?','Ask for a quick lookup or a comparison. A bot can search the web for results and open pages in its browser to check the details.'],
  ['What can a bot do on its computer?','A bot can browse websites, work with files and run commands in a terminal. Open the live view to watch, take control to sign in, then hand the computer back.'],
  ['Can I use my own model?','Yes. Connect a supported subscription such as ChatGPT or Claude, sign in with Nous Research or Mistral, or bring a provider key from OpenRouter, OpenAI or Anthropic. Your provider’s limits and charges still apply.'],
  ['Can I set up my own bots?','Start with a template or give a bot a role, instructions and skills. Connect the apps it needs, set approval rules and schedule recurring work. You can review saved memories in Settings.'],
@@ -41,7 +42,6 @@ export default function Home({css,js}){
  <button className="submit">Join waitlist <span>→</span></button></form>
  <div className="status" role="status"/>
  <button className="watch"><span>▶</span> Watch the film <time>0:28</time></button>
- <dialog aria-label="Ryzo Bot launch film"><button aria-label="Close film">×</button><video controls playsInline preload="none" src="/ryzo.mp4"/></dialog>
  </section>
  <section id="crew" aria-label="Explore example tasks">
  <div className="lineup">{bots.map(([id,name],i)=>
@@ -53,6 +53,19 @@ export default function Home({css,js}){
  <article key={id} hidden={i!==2}><div className="question">{task}</div>
  <div className="reply"><img width="44" height="44" src={'/brand/'+id+'.webp'} alt=""/><div><b>{name}</b><p>{result}</p></div></div></article>)}
  <small>Example conversation</small></div>
+ </section>
+ <section id="film" aria-labelledby="film-title">
+ <div className="film-copy">
+ <h2 id="film-title">Ryzo in <em>28 seconds.</em></h2>
+ <div className="chapters" role="group" aria-label="Jump to a scene">
+ {[[0,'Meet Ryzo'],[2.5,'Custom bots and teamwork'],[7,'Skills and model choice'],[10,'Connected apps and inbox'],[13,'Code review and routines'],[15.2,'Dashboards and search'],[18,'Cloud computer and voice'],[21.5,'Approvals and mobile']].map(([start,name])=>
+ <button key={name} data-start={start} aria-controls="launch" aria-current={start===0?'true':'false'}><time>0:{String(Math.floor(start)).padStart(2,'0')}</time>{name}</button>)}
+ </div>
+ </div>
+ <video id="launch" aria-label="Ryzo Bot launch film" controls playsInline preload="none" poster="/screens/film.jpg">
+ <source src="https://anisurge-reels.s3.us-east-005.backblazeb2.com/Ryzo-Fast.mp4" type="video/mp4"/>
+ <source src="/ryzo.mp4" type="video/mp4"/>
+ </video>
  </section>
  <section id="tour" aria-label="How Ryzo works">
  <div className="stage">
@@ -72,6 +85,20 @@ export default function Home({css,js}){
  </button>
  </div>)}
  </div></section>
+ <section id="day">
+ <h2>A day with <em>Ryzo.</em></h2>
+ <div className="daily">
+ {[
+ ['schedule','Wake up to a briefing.','Schedule an inbox sweep for 7 AM. Get a summary of urgent messages and review draft replies over coffee.','Weekday routine with a 7 AM inbox sweep'],
+ ['dashboard','See what changed.','Ask for a growth dashboard with signups, revenue and churn. Share the page with your team.','Sample weekly growth dashboard with charts'],
+ ['phone','Take the conversation along.','Check in on mobile between meetings. Use voice chat to ask a follow-up or give Chief the next task.','Mobile bot list and a weekly briefing in chat']
+ ].map(([id,title,copy,alt])=>
+ <article key={id} className={id}>
+ <div><h3>{title}</h3><p>{copy}</p></div>
+ <button className="capture" aria-label={'Enlarge '+alt}><img loading="lazy" src={'/screens/'+id+'.jpg'} alt={alt}/><span aria-hidden="true">↗</span></button>
+ </article>)}
+ </div>
+ </section>
  <dialog className="large" aria-label="Product screenshot"><button aria-label="Close screenshot">×</button><img alt=""/></dialog>
  <section id="faq"><h2>Good to know.</h2>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  </main>

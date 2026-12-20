@@ -24,6 +24,6 @@ Run npm run build, install Playwright Chromium, start an isolated local MongoDB 
 
 ## Launch film
 
-The site plays public/ryzo.mp4 on request. Run npm run build first to prepare the self-contained artwork and fonts used by the renderer. Run python film/score.py with NumPy, then node film/render.mjs with Playwright Chromium and FFmpeg installed. CHROME_BIN can select a local Chromium executable. The master is film/Ryzo-Launch.mp4. To refresh the smaller site copy run:
+The player loads the hosted master on request and uses public/ryzo.mp4 as a smaller fallback. Run npm run build first to prepare the self-contained artwork and fonts used by the renderer. Run python film/score.py with NumPy, then node film/render.mjs with Playwright Chromium and FFmpeg installed. CHROME_BIN can select a local Chromium executable. The master is film/Ryzo-Fast.mp4. To refresh the smaller site copy run:
 
-    ffmpeg -y -i film/Ryzo-Launch.mp4 -vf scale=1280:720 -preset veryfast -crf 20 -c:a copy -movflags +faststart public/ryzo.mp4
+    ffmpeg -y -i film/Ryzo-Fast.mp4 -vf scale=1280:720 -preset veryfast -crf 20 -c:a copy -movflags +faststart public/ryzo.mp4

@@ -29,14 +29,23 @@
  }
 })()
 ;(()=>{
- const dialog=document.querySelector('dialog')
- const video=dialog.querySelector('video')
- document.querySelector('.watch').onclick=()=>{
-   dialog.showModal()
-   video.play().catch(()=>{})
+ const video=document.querySelector('#launch')
+ const chapters=[...document.querySelectorAll('[data-start]')]
+ function playAt(seconds){
+   video.currentTime=seconds
+   video.play().catch(()=>video.focus())
  }
- dialog.onclick=e=>{if(e.target!==video)dialog.close()}
- dialog.onclose=()=>video.pause()
+ document.querySelector('.watch').onclick=()=>{
+   video.scrollIntoView({block:'center'})
+   playAt(0)
+ }
+ chapters.forEach(button=>button.onclick=()=>playAt(Number(button.dataset.start)))
+ function highlight(){
+   const active=chapters.findLast(button=>Number(button.dataset.start)<=video.currentTime)
+   chapters.forEach(button=>button.setAttribute('aria-current',String(button===active)))
+ }
+ video.addEventListener('timeupdate',highlight)
+ video.addEventListener('seeked',highlight)
  const tour=document.querySelector('#tour')
  const slides=[...tour.querySelectorAll('.slide')]
  const crew=[...document.querySelectorAll('.lineup button')]
