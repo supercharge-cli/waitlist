@@ -26,7 +26,7 @@ try{
  const url='http://127.0.0.1:34187'
  for(let i=0;i<50;i++){try{await fetch(url);break}catch{await new Promise(r=>setTimeout(r,100))}}
  await p.goto(url)
- await p.locator('.hero .cta').click()
+ await p.locator('nav .cta').click()
  await p.fill('#email','Test@example.com')
  await p.click('.submit')
  await p.waitForSelector('.status:text("Thanks")')
@@ -36,8 +36,8 @@ try{
  assert.equal(await post('fake@example.com','spam'),200)
  assert.equal(messages.length,1)
  assert.equal(messages[0][0],'test@example.com')
- assert.match(messages[0][1],/Vektail waitlist/)
- assert.match(messages[0][1],/Content-ID: <vektail-logo>/i)
+ assert.match(messages[0][1],/Ryzo Bot waitlist/)
+ assert.match(messages[0][1],/Content-ID: <ryzo-logo>/i)
  assert.equal(await list.countDocuments(),1)
  assert.equal(await list.countDocuments({status:'sent'}),1)
  fail=true

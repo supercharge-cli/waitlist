@@ -4,3 +4,6 @@ out/
 .env*
 *.log
 .DS_Store
+
+film/*.wav
+film/*.mp4

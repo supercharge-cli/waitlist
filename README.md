@@ -1,4 +1,4 @@
-# Vektail waitlist
+# Ryzo Bot waitlist
 
 Run as a Next.js server with Node 24. Use npm ci, npm run build, then npm start. For development use npm run dev. The standalone out/page.html is a UI preview only. Its form needs the server's same-origin POST /api/waitlist.
 
@@ -21,3 +21,9 @@ Schedule npm run retry every five minutes on a worker with the same secrets. Unt
 ## Local integration test
 
 Run npm run build, install Playwright Chromium, start an isolated local MongoDB on port 27881, then run node scripts/test-mail.mjs. The test uses a randomly named temporary database, loopback SMTP and a local Next server. It does not send external mail.
+
+## Launch film
+
+The site plays public/ryzo.mp4 on request. Run npm run build first to prepare the self-contained artwork and fonts used by the renderer. Run python film/score.py with NumPy, then node film/render.mjs with Playwright Chromium and FFmpeg installed. CHROME_BIN can select a local Chromium executable. The master is film/Ryzo-Launch.mp4. To refresh the smaller site copy run:
+
+    ffmpeg -y -i film/Ryzo-Launch.mp4 -vf scale=1280:720 -preset veryfast -crf 20 -c:a copy -movflags +faststart public/ryzo.mp4
