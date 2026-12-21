@@ -46,7 +46,7 @@ export default function Home({css,js}){
  const title='Ryzo Bot by Supercharge AI'
  const description='Give your AI crew a cloud computer to research, write code and manage your inbox. Join the Ryzo Bot waitlist.'
  return <>
- <Head><title>{title}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:image" content="/brand/email.png"/><link rel="icon" href="/brand/email.png"/></Head>
+ <Head><title>{title}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Ryzo Bot"/><meta property="og:image" content="/brand/ryzo-bot-pebble-v1.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content="/brand/ryzo-bot-pebble-v1.png"/><meta name="twitter:image:alt" content={title}/><link rel="icon" href="/brand/email.png"/></Head>
  <style dangerouslySetInnerHTML={{__html:css}}/>
  <header id="top"><Brand/><nav><a href="#crew">Meet the crew</a><a href="#tour">How it works</a><a href="#faq">FAQ</a><a className="cta" href="#email">Join waitlist ↗</a></nav></header>
  <main>
