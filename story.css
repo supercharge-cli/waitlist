@@ -197,3 +197,72 @@ body:has(dialog[open]){overflow:hidden}
 .live .slide h2{font-size:clamp(28px,7vw,42px)}
 .live .slide img{max-height:38svh;object-fit:contain}
 }
+
+/* Main Bot branding, crew icons and the dark Ryzo look */
+:root{--paper:#09090d;--ink:#f4f1ea;--accent:#ff8a3d;--line:#2a2a34;--muted:#aaa6b4;color-scheme:dark}
+html{background:var(--paper)}
+body{background:radial-gradient(ellipse 80% 42% at 50% -8%,#3a2458aa,transparent 62%),var(--paper);color:var(--ink)}
+a:hover,summary:hover{color:var(--accent)}
+.brand img{border-radius:12px;background:#101018}
+.cta{border-color:#ffffff3d;background:#ffffff08}
+.cta:hover{border-color:var(--accent)}
+i{box-shadow:0 0 0 5px #ff8a3d33}
+form{background:#14141c;border-color:#ffffff1c;box-shadow:0 12px 40px #0006}
+form:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #ff8a3d33}
+input{caret-color:var(--ink)}
+input::placeholder{color:#8d8998}
+.submit{background:#f4f1ea;color:#141218}
+.submit:hover{background:#fff}
+.status{color:#d7d2e0}
+.lineup strong{color:#f4f1ea}
+.lineup svg{color:#c9c4d4}
+.lineup [aria-pressed=true] strong,.lineup [aria-pressed=true] svg{color:var(--accent)}
+.lineup img{filter:drop-shadow(0 16px 18px #0008)}
+.mascot{display:block;position:relative}
+.mascot img{display:block;width:100%}
+.typing{position:absolute;right:6%;bottom:8%;display:flex;gap:4px;padding:6px 8px;border-radius:999px;background:#1c1c26;border:1px solid #ffffff22;box-shadow:0 8px 18px #0007}
+.typing b{width:6px;height:6px;border-radius:50%;background:#ffb27a;display:block}
+#example{background:#14141c;border-color:#ffffff16;box-shadow:0 24px 60px #0005}
+.question{background:#ff781c;color:#1a1008}
+.reply img{border-radius:14px}
+.reply b{color:#f4f1ea}
+#icons{width:min(1080px,92%);margin:clamp(72px,9vw,120px) auto 0;text-align:center}
+#icons h2{font-size:clamp(40px,5.4vw,72px);margin-bottom:14px}
+#icons>p{max-width:620px;margin:0 auto 36px;font-size:clamp(16px,1.5vw,19px)}
+.icon-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,1fr);gap:18px 10px}
+.icon-grid li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:22px;background:#12121a;border:1px solid #ffffff10;transition:transform .25s,border-color .25s,background .25s}
+.icon-grid img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 8px 10px #0007)}
+.icon-grid span{font-size:13px;font-weight:650;color:#d9d5e2}
+.icon-grid li:hover{transform:translateY(-6px);border-color:#ff8a3d66;background:#181824}
+#film h2{color:var(--ink)}
+.chapters button:hover{background:#ffffff0d}
+.chapters [aria-current=true],.chapters [aria-current=true] time{color:#ffb27a}
+#launch{background:#050508;box-shadow:0 22px 58px #0008,0 0 0 1px #ffffff14}
+#tour{background:#07070b}
+.live .stage{background:radial-gradient(ellipse at var(--spot) 60%,#4a2a7888,transparent 62%)}
+.capture{box-shadow:0 0 0 1px #ffffff22,0 30px 80px #0008;background:#0c0c12}
+.capture span{background:#f4f1ea;color:#141218}
+.capture.blue{width:min(72%,420px)}
+.capture.schedule,.capture.phone{max-width:min(62svh,92%)}
+details,footer{border-color:var(--line)}
+footer span{color:var(--muted)}
+dialog::backdrop{background:#050508e6}
+@media(max-width:900px){.icon-grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:480px){
+#email{background:#14141c;border-color:#ffffff1c;color:var(--ink)}
+#email:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ff8a3d33}
+.icon-grid{grid-template-columns:repeat(4,1fr);gap:10px 8px}
+.icon-grid img{width:58px;height:58px}
+.icon-grid span{font-size:12px}
+.typing{padding:4px 6px;gap:3px}
+.typing b{width:5px;height:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes blink{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-3px);opacity:1}}
+.icon-grid img{animation:bob 4.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.28s)}
+.typing b{animation:blink 1.2s ease-in-out infinite}
+.typing b:nth-child(2){animation-delay:.15s}
+.typing b:nth-child(3){animation-delay:.3s}
+.icon-grid li:hover img{animation-play-state:paused;scale:1.08}
+}

@@ -9,35 +9,41 @@ export function getStaticProps(){
 }
 
 const bots=[
- ['coding-agent','Coder','Fix the checkout bug and run the tests.','I fixed the empty cart redirect. All 18 checkout tests passed.'],
- ['chief-of-staff','Chief','Give me a morning briefing every weekday.','You have two calls today. I pulled the notes from last week and flagged three decisions for the first one.'],
- ['sales-outbound','Sales','Find five design studios that work with startups.','I compared their portfolios and put five matches in a spreadsheet with contact details.'],
- ['inbox-manager','Inbox','Which messages need a reply today?','The venue needs a final headcount by noon. I drafted a reply for you to review.'],
- ['account-manager','Accounts','Get me ready for the renewal call.','I checked the account history and found two open requests. Here’s an agenda with both at the top.']
+ ['mascot-code-bot','Code','Fix the checkout bug and run the tests.','I fixed the empty cart redirect. All 18 checkout tests passed.'],
+ ['mascot-main-bot','Chief','Give me a morning briefing every weekday.','You have two calls today. I pulled the notes from last week and flagged three decisions for the first one.'],
+ ['mascot-sales-bot','Sales','Find five design studios that work with startups.','I compared their portfolios and put five matches in a spreadsheet with contact details.'],
+ ['mascot-mail-bot','Mail','Which messages need a reply today?','The venue needs a final headcount by noon. I drafted a reply for you to review.'],
+ ['mascot-ops-bot','Ops','Get me ready for the renewal call.','I checked the account history and found two open requests. Here’s an agenda with both at the top.']
+]
+const crew=[
+ ['main','Main'],['code','Code'],['research','Research'],['design','Design'],['launch','Launch'],
+ ['ops','Ops'],['data','Data'],['writer','Writer'],['security','Security'],['mail','Mail'],
+ ['calendar','Calendar'],['support','Support'],['sales','Sales'],['marketing','Marketing'],['qa','QA'],
+ ['cloud','Cloud'],['voice','Voice'],['browser','Browser'],['finance','Finance'],['creative','Creative']
 ]
 const features=[
- ['Templates','Skip the setup.','Start with an inbox assistant, a morning briefing or a code reviewer. Give it instructions in your own words.','templates','Bot templates with sample briefings, inbox triage and pull request reviews'],
- ['Custom bots','Build your crew.','Give each bot a job. For a launch, put a strategist, a copywriter and a creative director on the same brief.','blue','New bot with Creative Director entered and the blue avatar selected'],
- ['Collaboration','Brief Chief once.','Ask Chief to divide the work. Follow the handoffs in chat as your bots compare notes.','handoff','Messages exchanged between the Creative Director, Ad Strategist and Copywriter'],
- ['Skills','Teach a specialty.','Add a skill to help a bot find a domain, research recent conversations or build a practice plan.','skills','Skill library with Teaching and Find a Domain'],
- ['Models','Choose your model.','Connect a supported subscription or use your own provider key. Pick the model that fits the task.','providers','Model provider picker with ChatGPT, Anthropic, OpenAI and OpenRouter'],
- ['Integrations','Bring your apps.','Connect Gmail, Drive or Slack so your bots can find the brief, draft a reply and share the result.','apps','Integrations picker with Google apps, Slack, GitHub and more'],
- ['Inbox','Find urgent replies.','Have your inbox bot flag messages that need you and draft responses for review.','inbox','Inbox triage showing messages that need a reply'],
- ['Code review','Catch bugs early.','Ask your reviewer to check a pull request for risky changes and suggest missing tests.','review','Sample review of a webhook retry change'],
- ['Routines','Wake up to a briefing.','Schedule a 7 AM inbox sweep. Get a summary of urgent messages and review draft replies over coffee.','schedule','Weekday routine with a 7 AM inbox sweep'],
- ['Dashboards','See what changed.','Ask for a growth dashboard with signups, revenue and churn. Share the page with your team.','dashboard','Sample weekly growth dashboard with charts'],
- ['Web search','Check the latest.','Ask for recent launch reviews. Your bot can search for sources and open the original pages to check details.','search','Web search example from the launch film'],
- ['Cloud computer','Watch it work.','Your bots can browse the web, edit files and run commands. Open live view to watch or take control.','computer','Browser, terminal and live view illustrated in the launch film'],
- ['Voice','Talk it through.','Start a voice chat with Chief. Talk through a rough idea and ask for a plan while your hands are busy.','voice','Voice waveform from the launch film'],
- ['Approvals','Keep the final say.','Choose when your bots need permission before acting on your behalf.','control','Approvals and rules for actions that require permission'],
- ['Mobile','Take your crew along.','Pick up a conversation on your phone, check a briefing or give your bots their next task between meetings.','phone','Mobile bot list and a weekly briefing in chat']
+ ['Templates','Skip the setup.','Start with an inbox assistant, a morning briefing or a code reviewer. Give it instructions in your own words.','templates','Bot templates in Ryzo with morning briefing, inbox triage, PR reviewer and topic watch'],
+ ['Custom bots','Build your crew.','Give each bot a job and pick its icon. For a launch, put a strategist, a copywriter and a creative director on the same brief.','blue','New bot dialog with Creative Director and the design mascot selected'],
+ ['Collaboration','Brief Chief once.','Ask Chief to divide the work. Put your bots in a group chat and follow along as they compare notes.','handoff','New group chat in Ryzo with Chief, Code, Research, Mail, Sales, Writer, Design and Ops bots'],
+ ['Skills','Teach a specialty.','Add a skill to help a bot find a domain, research recent conversations or build a practice plan.','skills','Skills library in Ryzo with Find a Domain, Find Skills and last30days'],
+ ['Models','Choose your model.','Connect a supported subscription or use your own provider key. Pick the model that fits the task.','providers','Model settings in Ryzo with the provider picker open'],
+ ['Integrations','Bring your apps.','Connect Gmail, Drive or Slack so your bots can find the brief, draft a reply and share the result.','apps','Integrations in Ryzo with Gmail, Google apps, Slack, GitHub and Notion'],
+ ['Inbox','Find urgent replies.','Have your inbox bot flag messages that need you and draft responses for review.','inbox','Mail bot listing the messages that need a reply today'],
+ ['Code review','Catch bugs early.','Ask your code bot to make a change, run the tests and open a pull request.','review','Code bot reporting a CSV export change, passing tests and a pull request'],
+ ['Routines','Wake up to a briefing.','Schedule a weekday morning briefing. Get meetings, replies that need you and what the crew finished overnight.','schedule','Weekday morning briefing routine scheduled in Ryzo'],
+ ['Dashboards','See what changed.','Ask for a weekly report on signups, revenue and churn, and have it show up on a schedule.','dashboard','Ops bot scheduling a weekly report on signups, revenue and churn'],
+ ['Web search','Check the latest.','Ask for a comparison. Your research bot can check pricing pages and recent reviews, then write up the findings.','search','Research bot comparing project management tools in a table'],
+ ['Cloud computer','Watch it work.','Your bots can browse the web, edit files and run commands on a cloud computer, then report back in chat.','computer','Writer bot drafting a launch announcement that mentions the crew’s cloud computer'],
+ ['Voice','Talk it through.','Start a voice chat with Chief. Talk through a rough idea and ask for a plan while your hands are busy.','voice','Voice settings in Ryzo for calls, dictation and replies read aloud'],
+ ['Approvals','Keep the final say.','Choose when your bots need permission before acting on your behalf.','control','Approvals settings with Never ask, Auto and Ask modes'],
+ ['Mobile','Take your crew along.','Pick up a conversation on your phone, check a briefing or give your bots their next task between meetings.','phone','Ryzo on a phone showing the bot list and Chief’s morning briefing']
 ]
 const faq=[
  ['How does web search work?','Ask for a quick lookup or a comparison. A bot can search the web for results and open pages in its browser to check the details.'],
  ['What can a bot do on its computer?','A bot can browse websites, work with files and run commands in a terminal. Open the live view to watch, take control to sign in, then hand the computer back.'],
  ['Can I use my own model?','Yes. Connect a supported subscription such as ChatGPT or Claude, sign in with Nous Research or Mistral, or bring a provider key from OpenRouter, OpenAI or Anthropic. Your provider’s limits and charges still apply.'],
- ['Can I set up my own bots?','Start with a template or give a bot a role, instructions and skills. Connect the apps it needs, set approval rules and schedule recurring work. You can review saved memories in Settings.'],
- ['What happens after I join?','We’ll send a confirmation to your email and let you know when early access is ready.']
+ ['Can I set up my own bots?','Start with a template or give a bot a role, instructions and skills. Pick any crew icon for it, connect the apps it needs, set approval rules and schedule recurring work. You can review saved memories in Settings.'],
+ ['What happens after I join?','We’ll send a confirmation to your email and follow up with early access updates.']
 ]
 function Brand(){
  return <a className="brand" href="#top"><img src="/brand/email.png" width="38" height="38" alt=""/>Ryzo Bot</a>
@@ -46,9 +52,9 @@ export default function Home({css,js}){
  const title='Ryzo Bot by Supercharge AI'
  const description='Give your AI crew a cloud computer to research, write code and manage your inbox. Join the Ryzo Bot waitlist.'
  return <>
- <Head><title>{title}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Ryzo Bot"/><meta property="og:image" content="/brand/ryzo-bot-pebble-v1.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content="/brand/ryzo-bot-pebble-v1.png"/><meta name="twitter:image:alt" content={title}/><link rel="icon" href="/brand/email.png"/></Head>
+ <Head><title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#09090d"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Ryzo Bot"/><meta property="og:image" content="/brand/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content="/brand/og-image.png"/><meta name="twitter:image:alt" content={title}/><link rel="icon" href="/brand/favicon.ico" sizes="any"/><link rel="icon" href="/brand/favicon.png" type="image/png"/><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"/></Head>
  <style dangerouslySetInnerHTML={{__html:css}}/>
- <header id="top"><Brand/><nav><a href="#crew">Meet the crew</a><a href="#tour">How it works</a><a href="#faq">FAQ</a><a className="cta" href="#email">Join waitlist ↗</a></nav></header>
+ <header id="top"><Brand/><nav><a href="#crew">Meet the crew</a><a href="#icons">Bot icons</a><a href="#tour">How it works</a><a href="#faq">FAQ</a><a className="cta" href="#email">Join waitlist ↗</a></nav></header>
  <main>
  <section className="hero">
  <small><i/> Early access waitlist</small>
@@ -66,11 +72,17 @@ export default function Home({css,js}){
  <button key={id} aria-pressed={i===2} aria-controls="example">
  <strong>{name}</strong>
  <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 3Q5 23 30 31M19 33L32 32 28 20"/></svg>
- <img src={'/brand/'+id+'.webp'} alt=""/></button>)}</div>
+ <span className="mascot"><img src={'/brand/'+id+'.webp'} alt=""/>{i===2&&<span className="typing" aria-hidden="true"><b/><b/><b/></span>}</span></button>)}</div>
  <div id="example" aria-live="polite">{bots.map(([id,name,task,result],i)=>
  <article key={id} hidden={i!==2}><div className="question">{task}</div>
- <div className="reply"><img width="44" height="44" src={'/brand/'+id+'.webp'} alt=""/><div><b>{name}</b><p>{result}</p></div></div></article>)}
+ <div className="reply"><img width="52" height="52" src={'/brand/'+id+'.webp'} alt=""/><div><b>{name}</b><p>{result}</p></div></div></article>)}
  <small>Example conversation</small></div>
+ </section>
+ <section id="icons" aria-labelledby="icons-title">
+ <h2 id="icons-title">Pick an icon for <em>every bot.</em></h2>
+ <p>Chief starts the crew, then creates more bots when you ask. Give each one an icon that fits the job, from code and research to mail, design and ops.</p>
+ <ul className="icon-grid">{crew.map(([id,name],i)=>
+ <li key={id} style={{'--i':i}}><img src={'/brand/mascot-'+id+'-bot.webp'} alt="" width="88" height="88"/><span>{name}</span></li>)}</ul>
  </section>
  <section id="film" aria-labelledby="film-title">
  <div className="film-copy">
