@@ -5,9 +5,10 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node export.mjs",
+    "build": "next build",
     "start": "next start",
-    "retry": "node --env-file-if-exists=.env.local scripts/retry.mjs"
+    "retry": "node --env-file-if-exists=.env.local scripts/retry.mjs",
+    "export": "node export.mjs"
   },
   "keywords": [],
   "author": "",
@@ -22,9 +23,5 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "validator": "^13.15.35"
-  },
-  "devDependencies": {
-    "playwright": "^1.66.1",
-    "smtp-server": "^3.22.0"
   }
 }
