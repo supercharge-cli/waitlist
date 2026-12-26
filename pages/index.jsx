@@ -1,11 +1,16 @@
 import {filmUrl} from '../lib/confirmation.mjs'
 import Head from 'next/head'
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 
 export function getStaticProps(){
  const read=file=>fs.readFileSync(file,'utf8')
  const css=read('story.css')
- return {props:{css,js:read('story.js')}}
+ const screenVersions=Object.fromEntries(features.map(([, , ,id])=>[
+  id,createHash('sha256').update(fs.readFileSync('public/screens/'+id+'.jpg')).digest('hex').slice(0,10)
+ ]))
+ screenVersions.film=createHash('sha256').update(fs.readFileSync('public/screens/film.jpg')).digest('hex').slice(0,10)
+ return {props:{css,js:read('story.js'),screenVersions}}
 }
 
 const bots=[
@@ -23,8 +28,8 @@ const crew=[
 ]
 const features=[
  ['Templates','Skip the setup.','Start with an inbox assistant, a morning briefing or a code reviewer. Give it instructions in your own words.','templates','Bot templates in Ryzo with morning briefing, inbox triage, PR reviewer and topic watch'],
- ['Custom bots','Build your crew.','Give each bot a job and pick its icon. For a launch, put a strategist, a copywriter and a creative director on the same brief.','blue','New bot dialog with Creative Director and the design mascot selected'],
- ['Collaboration','Brief Chief once.','Ask Chief to divide the work. Put your bots in a group chat and follow along as they compare notes.','handoff','New group chat in Ryzo with Chief, Code, Research, Mail, Sales, Writer, Design and Ops bots'],
+ ['Custom bots','Build your crew.','Give each bot a job and pick its icon. For a launch, put a strategist, a copywriter and a creative director on the same brief.','blue','New bot dialog showing the Main Bot, crew mascots and color swatches'],
+ ['Collaboration','Brief Chief once.','Ask Chief to divide the work. Put your bots in a group chat and follow along as they compare notes.','handoff','Group chat with Chief, Creative Director, Marketing and Writer bots'],
  ['Skills','Teach a specialty.','Add a skill to help a bot find a domain, research recent conversations or build a practice plan.','skills','Skills library in Ryzo with Find a Domain, Find Skills and last30days'],
  ['Models','Choose your model.','Connect a supported subscription or use your own provider key. Pick the model that fits the task.','providers','Model settings in Ryzo with the provider picker open'],
  ['Integrations','Bring your apps.','Connect Gmail, Drive or Slack so your bots can find the brief, draft a reply and share the result.','apps','Integrations in Ryzo with Gmail, Google apps, Slack, GitHub and Notion'],
@@ -32,11 +37,11 @@ const features=[
  ['Code review','Catch bugs early.','Ask your code bot to make a change, run the tests and open a pull request.','review','Code bot reporting a CSV export change, passing tests and a pull request'],
  ['Routines','Wake up to a briefing.','Schedule a weekday morning briefing. Get meetings, replies that need you and what the crew finished overnight.','schedule','Weekday morning briefing routine scheduled in Ryzo'],
  ['Dashboards','See what changed.','Ask for a weekly report on signups, revenue and churn, and have it show up on a schedule.','dashboard','Ops bot scheduling a weekly report on signups, revenue and churn'],
- ['Web search','Check the latest.','Ask for a comparison. Your research bot can check pricing pages and recent reviews, then write up the findings.','search','Research bot comparing project management tools in a table'],
+ ['Web search','Check the latest.','Ask for a comparison. Your research bot can check pricing pages and recent reviews, then write up the findings.','search','Research bot searching the web for the latest reviews of a launch'],
  ['Cloud computer','Watch it work.','Your bots can browse the web, edit files and run commands on a cloud computer, then report back in chat.','computer','Writer bot drafting a launch announcement that mentions the crew’s cloud computer'],
- ['Voice','Talk it through.','Start a voice chat with Chief. Talk through a rough idea and ask for a plan while your hands are busy.','voice','Voice settings in Ryzo for calls, dictation and replies read aloud'],
+ ['Voice','Talk it through.','Start a voice chat with Chief. Talk through a rough idea and ask for a plan while your hands are busy.','voice','Voice bot listening during a voice call, with waveform bars'],
  ['Approvals','Keep the final say.','Choose when your bots need permission before acting on your behalf.','control','Approvals settings with Never ask, Auto and Ask modes'],
- ['Mobile','Take your crew along.','Pick up a conversation on your phone, check a briefing or give your bots their next task between meetings.','phone','Ryzo on a phone showing the bot list and Chief’s morning briefing']
+ ['Mobile','Take your crew along.','Pick up a conversation on your phone, check a briefing or give your bots their next task between meetings.','phone','Ryzo on two phones showing the crew mascots and Chief’s weekly briefing']
 ]
 const faq=[
  ['How does web search work?','Ask for a quick lookup or a comparison. A bot can search the web for results and open pages in its browser to check the details.'],
@@ -49,7 +54,7 @@ const themeInit="(()=>{\n let theme='light'\n try{const saved=localStorage.getIt
 function Brand(){
  return <a className="brand" href="#top"><img src="/brand/mascot-main-bot.webp" width="38" height="38" alt=""/>Ryzo Bot</a>
 }
-export default function Home({css,js}){
+export default function Home({css,js,screenVersions}){
  const title='Ryzo Bot by Supercharge AI'
  const description='Give your AI crew a cloud computer to research, write code and manage your inbox. Join the Ryzo Bot waitlist.'
  return <>
@@ -93,7 +98,7 @@ export default function Home({css,js}){
  <button key={name} data-start={start} aria-controls="launch" aria-current={start===0?'true':'false'}><time>0:{String(Math.floor(start)).padStart(2,'0')}</time>{name}</button>)}
  </div>
  </div>
- <video id="launch" aria-label="Ryzo Bot launch film" controls playsInline preload="none" poster="/screens/film.jpg">
+ <video id="launch" aria-label="Ryzo Bot launch film" controls playsInline preload="none" poster={'/screens/film.jpg?v='+screenVersions.film}>
  <source src={filmUrl} type="video/mp4"/>
  <source src="/ryzo.mp4" type="video/mp4"/>
  </video>
@@ -111,7 +116,7 @@ export default function Home({css,js}){
  <div className="slide" key={label}>
  <div><small>{String(n+1).padStart(2,'0')}　/　{label}</small><h2>{title}</h2><p>{copy}</p></div>
  <button className={'capture '+id} aria-label={'Enlarge '+label+' preview'}>
- <img src={'/screens/'+id+'.jpg'} alt={alt}/>
+ <img src={'/screens/'+id+'.jpg?v='+screenVersions[id]} alt={alt}/>
  <span aria-hidden="true">↗</span>
  </button>
  </div>)}
