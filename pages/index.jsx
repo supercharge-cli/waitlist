@@ -71,7 +71,7 @@ export default function Home({css,js,screenVersions}){
  <input type="text" name="website" hidden tabIndex="-1" autoComplete="off"/>
  <button className="submit">Join waitlist</button></form>
  <div className="status" role="status"/>
- <button className="watch"><span>▶</span> Watch the film <time>0:28</time></button>
+ <button className="watch"><span>▶</span> Watch the film <time>0:32</time></button>
  </section>
  <section id="crew" aria-label="Explore example tasks">
  <div className="lineup">{bots.map(([id,name],i)=>
@@ -100,7 +100,6 @@ export default function Home({css,js,screenVersions}){
  </div>
  <video id="launch" aria-label="Ryzo Bot launch film" controls playsInline preload="none" poster={'/screens/film.jpg?v='+screenVersions.film}>
  <source src={filmUrl} type="video/mp4"/>
- <source src="/ryzo.mp4" type="video/mp4"/>
  </video>
  </section>
  <section id="tour" aria-label="How Ryzo works">
