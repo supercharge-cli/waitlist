@@ -45,25 +45,26 @@ const faq=[
  ['Can I set up my own bots?','Start with a template or give a bot a role, instructions and skills. Pick any crew icon for it, connect the apps it needs, set approval rules and schedule recurring work. You can review saved memories in Settings.'],
  ['What happens after I join?','We’ll send a confirmation to your email and follow up with early access updates.']
 ]
+const themeInit="(()=>{\n let theme='light'\n try{const saved=localStorage.getItem('ryzo-theme');if(saved==='light'||saved==='dark')theme=saved}catch{}\n const query=new URLSearchParams(location.search).get('theme')\n if(query==='light'||query==='dark')theme=query\n document.documentElement.dataset.theme=theme\n const meta=document.querySelector('meta[name=\"theme-color\"]')\n if(meta)meta.setAttribute('content',theme==='dark'?'#0B0B0C':'#FAF9F6')\n})()"
 function Brand(){
- return <a className="brand" href="#top"><img src="/brand/email.png" width="38" height="38" alt=""/>Ryzo Bot</a>
+ return <a className="brand" href="#top"><img src="/brand/mascot-main-bot.webp" width="38" height="38" alt=""/>Ryzo Bot</a>
 }
 export default function Home({css,js}){
  const title='Ryzo Bot by Supercharge AI'
  const description='Give your AI crew a cloud computer to research, write code and manage your inbox. Join the Ryzo Bot waitlist.'
  return <>
- <Head><title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#09090d"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Ryzo Bot"/><meta property="og:image" content="/brand/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content="/brand/og-image.png"/><meta name="twitter:image:alt" content={title}/><link rel="icon" href="/brand/favicon.ico" sizes="any"/><link rel="icon" href="/brand/favicon.png" type="image/png"/><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"/></Head>
+ <Head><title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#FAF9F6"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Ryzo Bot"/><meta property="og:image" content="/brand/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content="/brand/og-image.png"/><meta name="twitter:image:alt" content={title}/><link rel="icon" href="/brand/favicon.ico" sizes="any"/><link rel="icon" href="/brand/favicon.png" type="image/png"/><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"/></Head>
  <style dangerouslySetInnerHTML={{__html:css}}/>
- <header id="top"><Brand/><nav><a href="#crew">Meet the crew</a><a href="#icons">Bot icons</a><a href="#tour">How it works</a><a href="#faq">FAQ</a><a className="cta" href="#email">Join waitlist ↗</a></nav></header>
+ <script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/>
+ <header id="top"><Brand/><nav><a href="#crew">Meet the crew</a><a href="#icons">Bot icons</a><a href="#tour">How it works</a><a href="#faq">FAQ</a><button className="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><svg className="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg><svg className="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><a className="cta" href="#email">Join waitlist</a></nav></header>
  <main>
  <section className="hero">
- <small><i/> Early access waitlist</small>
- <h1>Meet your AI <em>crew.</em></h1>
+  <h1>Meet your AI crew.</h1>
  <p>Give Chief a brief. Your bots can research, write code and work together on a cloud computer while you’re away.</p>
  <form action="/api/waitlist" method="post">
  <input type="email" name="email" autoComplete="email" id="email" placeholder="Enter your email" aria-label="Email address" maxLength="254" required/>
  <input type="text" name="website" hidden tabIndex="-1" autoComplete="off"/>
- <button className="submit">Join waitlist <span>→</span></button></form>
+ <button className="submit">Join waitlist</button></form>
  <div className="status" role="status"/>
  <button className="watch"><span>▶</span> Watch the film <time>0:28</time></button>
  </section>
@@ -72,21 +73,21 @@ export default function Home({css,js}){
  <button key={id} aria-pressed={i===2} aria-controls="example">
  <strong>{name}</strong>
  <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 3Q5 23 30 31M19 33L32 32 28 20"/></svg>
- <span className="mascot"><img src={'/brand/'+id+'.webp'} alt=""/>{i===2&&<span className="typing" aria-hidden="true"><b/><b/><b/></span>}</span></button>)}</div>
+ <span className="mascot"><img src={'/brand/'+id+'.webp'} alt=""/><span className="typing" aria-hidden="true"><b/><b/><b/></span></span></button>)}</div>
  <div id="example" aria-live="polite">{bots.map(([id,name,task,result],i)=>
  <article key={id} hidden={i!==2}><div className="question">{task}</div>
  <div className="reply"><img width="52" height="52" src={'/brand/'+id+'.webp'} alt=""/><div><b>{name}</b><p>{result}</p></div></div></article>)}
  <small>Example conversation</small></div>
  </section>
  <section id="icons" aria-labelledby="icons-title">
- <h2 id="icons-title">Pick an icon for <em>every bot.</em></h2>
+ <h2 id="icons-title">Pick an icon for every bot.</h2>
  <p>Chief starts the crew, then creates more bots when you ask. Give each one an icon that fits the job, from code and research to mail, design and ops.</p>
  <ul className="icon-grid">{crew.map(([id,name],i)=>
  <li key={id} style={{'--i':i}}><img src={'/brand/mascot-'+id+'-bot.webp'} alt="" width="88" height="88"/><span>{name}</span></li>)}</ul>
  </section>
  <section id="film" aria-labelledby="film-title">
  <div className="film-copy">
- <h2 id="film-title">Ryzo in <em>28 seconds.</em></h2>
+ <h2 id="film-title">Ryzo in 28 seconds.</h2>
  <div className="chapters" role="group" aria-label="Jump to a scene">
  {[[0,'Meet Ryzo'],[2.5,'Custom bots and teamwork'],[7,'Skills and model choice'],[10,'Connected apps and inbox'],[13,'Code review and routines'],[15.2,'Dashboards and search'],[18,'Cloud computer and voice'],[21.5,'Approvals and mobile']].map(([start,name])=>
  <button key={name} data-start={start} aria-controls="launch" aria-current={start===0?'true':'false'}><time>0:{String(Math.floor(start)).padStart(2,'0')}</time>{name}</button>)}
@@ -118,6 +119,6 @@ export default function Home({css,js}){
  <dialog className="large" aria-label="Product screenshot"><button aria-label="Close screenshot">×</button><img alt=""/></dialog>
  <section id="faq"><h2>Good to know.</h2>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  </main>
- <footer><Brand/><span>By Supercharge AI</span><a href="#email">Join waitlist ↑</a></footer>
+ <footer><Brand/><span>By Supercharge AI</span><a href="#email">Join waitlist</a></footer>
  <script id="interaction" dangerouslySetInnerHTML={{__html:js}}/></>
 }

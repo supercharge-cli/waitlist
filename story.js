@@ -114,3 +114,28 @@
  }
  large.onclick=e=>{if(e.target!==image)large.close()}
 })()
+;(()=>{
+ const toggle=document.querySelector('.theme-toggle')
+ const root=document.documentElement
+ function apply(theme){
+   root.dataset.theme=theme
+   const label=theme==='dark'?'Switch to light theme':'Switch to dark theme'
+   toggle.setAttribute('aria-label',label)
+   toggle.title=label
+   document.querySelectorAll('meta[name="theme-color"]').forEach(meta=>meta.setAttribute('content',theme==='dark'?'#0B0B0C':'#FAF9F6'))
+ }
+ apply(root.dataset.theme==='dark'?'dark':'light')
+ toggle.onclick=()=>{
+   const theme=root.dataset.theme==='dark'?'light':'dark'
+   apply(theme)
+   try{localStorage.setItem('ryzo-theme',theme)}catch{}
+   const url=new URL(location.href)
+   if(url.searchParams.has('theme')){
+     url.searchParams.set('theme',theme)
+     history.replaceState(history.state,'',url)
+   }
+ }
+ addEventListener('storage',event=>{
+   if(event.key==='ryzo-theme'&&(event.newValue==='light'||event.newValue==='dark'))apply(event.newValue)
+ })
+})()
