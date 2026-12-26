@@ -125,8 +125,7 @@
    document.querySelectorAll('meta[name="theme-color"]').forEach(meta=>meta.setAttribute('content',theme==='dark'?'#0B0B0C':'#FAF9F6'))
  }
  apply(root.dataset.theme==='dark'?'dark':'light')
- toggle.onclick=()=>{
-   const theme=root.dataset.theme==='dark'?'light':'dark'
+ function persist(theme){
    apply(theme)
    try{localStorage.setItem('ryzo-theme',theme)}catch{}
    const url=new URL(location.href)
@@ -135,7 +134,45 @@
      history.replaceState(history.state,'',url)
    }
  }
+ let active=null, pending=false
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ function switchTheme(){
+   if(active){pending=!pending;active.skipTransition();return}
+   const theme=root.dataset.theme==='dark'?'light':'dark'
+   if(reduce.matches||typeof document.startViewTransition!=='function'){
+     persist(theme)
+     return
+   }
+   const rect=toggle.getBoundingClientRect()
+   const x=rect.left+rect.width/2, y=rect.top+rect.height/2
+   const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+2
+   root.style.setProperty('--theme-x',x+'px')
+   root.style.setProperty('--theme-y',y+'px')
+   root.style.setProperty('--theme-radius',radius+'px')
+   root.dataset.themeMotion=theme
+   function clean(){
+     active=null
+     delete root.dataset.themeMotion
+     for(const prop of ['--theme-x','--theme-y','--theme-radius'])root.style.removeProperty(prop)
+     if(pending){pending=false;switchTheme()}
+   }
+   try{
+     active=document.startViewTransition(()=>persist(theme))
+     // A hidden tab or interrupted capture can skip the animation; the update still runs.
+     active.ready.catch(()=>{})
+     active.finished.then(clean,clean)
+   }catch{
+     persist(theme)
+     clean()
+   }
+ }
+ toggle.onclick=switchTheme
+ reduce.addEventListener('change',()=>{if(reduce.matches&&active)active.skipTransition()})
  addEventListener('storage',event=>{
-   if(event.key==='ryzo-theme'&&(event.newValue==='light'||event.newValue==='dark'))apply(event.newValue)
+   if(event.key==='ryzo-theme'&&(event.newValue==='light'||event.newValue==='dark')){
+     pending=false
+     if(active){active.skipTransition();active.finished.then(()=>apply(event.newValue),()=>apply(event.newValue))}
+     else apply(event.newValue)
+   }
  })
 })()

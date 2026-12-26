@@ -82,7 +82,7 @@ export default function Home({css,js,screenVersions}){
  <div id="example" aria-live="polite">{bots.map(([id,name,task,result],i)=>
  <article key={id} hidden={i!==2}><div className="question">{task}</div>
  <div className="reply"><img width="52" height="52" src={'/brand/'+id+'.webp'} alt=""/><div><b>{name}</b><p>{result}</p></div></div></article>)}
- <small>Example conversation</small></div>
+ </div>
  </section>
  <section id="icons" aria-labelledby="icons-title">
  <h2 id="icons-title">Pick an icon for every bot.</h2>
